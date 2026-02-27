@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Array Methods: Presentation of Study</title>
+    <style>
+        :root { --primary: #2d3436; --accent: #0984e3; --bg: #dfe6e9; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--primary); padding: 40px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { border-bottom: 3px solid var(--accent); padding-bottom: 10px; color: var(--accent); }
+        .card { background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid var(--accent); }
+        .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        button { background: var(--accent); color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #074b83; transform: translateY(-2px); }
+        button.reset { background: red }
+        input { padding: 10px; border: 2px solid #ddd; border-radius: 6px; width: 100px; }
+        .label { font-weight: bold; text-transform: uppercase; font-size: 0.8rem; color: #636e72; }
+        #code-box { background: #2d3436; color: #fab1a0; padding: 15px; border-radius: 6px; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; }
+        .result-text { font-size: 1.2rem; font-weight: bold; color: #2d3436; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Array Methods</h1>
+    <p>A presentation of study and practical implementation.</p>
+
+    <div class="card">
+        <span class="label">Current Array Data:</span>
+        <div id="original-display" class="result-text" style="color: var(--accent);"></div>
+    </div>
+
+    <div class="controls">
+        <button onclick="runFilter()">.filter() (> 25)</button>
+        <button onclick="runMap()">.map() (Double)</button>
+        <button onclick="runReduce()">.reduce() (Sum)</button>
+        <button onclick="runSort()">.sort() (High-Low)</button>
+        <button class="reset" onclick="resetPage()">Reset Data</button>
+    </div>
+
+    <div class="card">
+        <span class="label">Search with .find():</span><br><br>
+        <input type="number" id="search-input" placeholder="e.g. 20">
+        <button onclick="runFind()">Find Number</button>
+    </div>
+
+    <div class="card" style="background: #e3f2fd;">
+        <span class="label">Method Output:</span>
+        <p id="output-text" class="result-text">Select a method to see results...</p>
+    </div>
+
+    <span class="label">How it works (The Code):</span>
+    <div id="code-box"> // Click a button to see the logic behind the method </div>
+</div>
+
+<script>
+    const initialData = [10, 20, 30, 40, 50];
+    let currentData = [...initialData];
+
+    const output = document.getElementById('output-text');
+    const codeBox = document.getElementById('code-box');
+    const originalDisplay = document.getElementById('original-display');
+
+    function updateDisplay() {
+        originalDisplay.innerText = `[ ${currentData.join(', ')} ]`;
+    }
+
+    function runFilter() {
+        const filtered = currentData.filter(num => num > 25);
+        output.innerText = `Result: [ ${filtered.join(', ')} ]`;
+        codeBox.innerText = `const result = data.filter(num => num > 25);\n// Returns items that pass the condition.`;
+    }
+
+    function runMap() {
+        const mapped = currentData.map(num => num * 2);
+        output.innerText = `Result: [ ${mapped.join(', ')} ]`;
+        codeBox.innerText = `const result = data.map(num => num * 2);\n// Transforms every item in the array.`;
+    }
+
+    function runReduce() {
+        const sum = currentData.reduce((acc, curr) => acc + curr, 0);
+        output.innerText = `Total Sum: ${sum}`;
+        codeBox.innerText = `const sum = data.reduce((acc, curr) => acc + curr, 0);\n// Boils the array down to a single value.`;
+    }
+
+    function runSort() {
+        // We use toSorted() if available, or a spread copy to avoid mutation
+        const sorted = [...currentData].sort((a, b) => b - a);
+        output.innerText = `Result: [ ${sorted.join(', ')} ]`;
+        codeBox.innerText = `const sorted = [...data].sort((a, b) => b - a);\n// Reorders the array (Descending).`;
+    }
+
+    function runFind() {
+        const val = parseInt(document.getElementById('search-input').value);
+        const found = currentData.find(num => num === val);
+        output.innerText = found !== undefined ? `Found: ${found}` : "Not found in array.";
+        codeBox.innerText = `const found = data.find(num => num === ${val || 'value'});\n// Returns the FIRST matching element.`;
+    }
+
+    function resetPage() {
+        currentData = [...initialData];
+        updateDisplay();
+        output.innerText = "Data reset. Select a method...";
+        codeBox.innerText = "// Code cleared.";
+    }
+
+    // Initialize
+    updateDisplay();
+</script>
+
+</body>
+</html>
